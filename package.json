@@ -1,0 +1,37 @@
+{
+  "name": "aiblindspot",
+  "version": "0.1.0",
+  "description": "See your website the way AI crawlers see it: whole-site audit of what non-JS crawlers actually read, built on Blood Browser",
+  "type": "module",
+  "bin": {
+    "aiblindspot": "src/cli.mjs"
+  },
+  "files": [
+    "src",
+    "README.md",
+    "LICENSE"
+  ],
+  "engines": {
+    "node": ">=20"
+  },
+  "scripts": {
+    "test": "node --test test/score.test.mjs test/discover.test.mjs test/report.test.mjs test/fix.test.mjs",
+    "lint": "node --check src/cli.mjs && node --check src/bb.mjs && node --check src/discover.mjs && node --check src/audit.mjs && node --check src/score.mjs && node --check src/report.mjs && node --check src/fix.mjs",
+    "bench": "node src/cli.mjs --urls bench/sites-12.txt --verbose --out bench/report"
+  },
+  "keywords": [
+    "ai-crawlers",
+    "gptbot",
+    "claudebot",
+    "perplexitybot",
+    "seo",
+    "javascript",
+    "ssr",
+    "llms-txt",
+    "blood-browser",
+    "headless-browser",
+    "cli"
+  ],
+  "license": "MIT",
+  "dependencies": {}
+}

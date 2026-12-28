@@ -1,0 +1,6 @@
+node_modules/
+aiblindspot-report/
+agent-mirror/
+.tmp-*/
+*.log
+.DS_Store

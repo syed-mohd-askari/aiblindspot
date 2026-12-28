@@ -1,0 +1,34 @@
+name: aiblindspot
+
+on:
+  workflow_dispatch:
+    inputs:
+      url:
+        description: Site to audit
+        required: true
+      fail_under:
+        description: Fail the job when the AI visibility score is below this
+        required: false
+        default: "0"
+  schedule:
+    - cron: "0 6 * * 1"
+
+jobs:
+  audit:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - name: Install Blood Browser
+        run: npm i -g @context-dot-dev/blood-browser
+      - name: Install aiblindspot
+        run: npm i -g .
+      - name: Audit
+        run: aiblindspot "${{ github.event.inputs.url || vars.SITE_URL }}" --limit 100 --out aiblindspot-report --fail-under "${{ github.event.inputs.fail_under || '0' }}"
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: aiblindspot-report
+          path: aiblindspot-report/

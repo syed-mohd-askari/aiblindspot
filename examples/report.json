@@ -1,0 +1,87 @@
+{
+  "url": "https://demo.example/",
+  "version": "0.1.0",
+  "generatedAt": "2026-12-28T12:00:00.000Z",
+  "elapsedMs": 4120,
+  "summary": {
+    "score": 18,
+    "grade": "F",
+    "pages": 3,
+    "judgedPages": 3,
+    "unreachablePages": 0,
+    "emptyShellPages": 1,
+    "emptyShellPct": 33,
+    "totalRenderedWords": 900,
+    "totalCrawlerWords": 160,
+    "hiddenWords": 740,
+    "hiddenPct": 82,
+    "worstPages": [
+      {
+        "url": "https://demo.example/",
+        "score": 0,
+        "grade": "F",
+        "status": "blind",
+        "renderedWords": 600,
+        "crawlerWords": 0,
+        "hiddenWords": 600,
+        "visiblePct": 0,
+        "renderedStatus": 200,
+        "crawlerStatus": 200,
+        "renderedTitle": "Demo — Landing",
+        "crawlerTitle": "Demo App",
+        "error": null,
+        "note": ""
+      }
+    ]
+  },
+  "pages": [
+    {
+      "url": "https://demo.example/",
+      "score": 0,
+      "grade": "F",
+      "status": "blind",
+      "renderedWords": 600,
+      "crawlerWords": 0,
+      "hiddenWords": 600,
+      "visiblePct": 0,
+      "renderedStatus": 200,
+      "crawlerStatus": 200,
+      "renderedTitle": "Demo — Landing",
+      "crawlerTitle": "Demo App",
+      "error": null,
+      "note": ""
+    },
+    {
+      "url": "https://demo.example/pricing",
+      "score": 55,
+      "grade": "C",
+      "status": "partial",
+      "renderedWords": 200,
+      "crawlerWords": 110,
+      "hiddenWords": 90,
+      "visiblePct": 55,
+      "renderedStatus": 200,
+      "crawlerStatus": 200,
+      "renderedTitle": "Demo — Pricing",
+      "crawlerTitle": "Demo — Pricing",
+      "error": null,
+      "note": ""
+    },
+    {
+      "url": "https://demo.example/about",
+      "score": 100,
+      "grade": "A",
+      "status": "visible",
+      "renderedWords": 100,
+      "crawlerWords": 100,
+      "hiddenWords": 0,
+      "visiblePct": 100,
+      "renderedStatus": 200,
+      "crawlerStatus": 200,
+      "renderedTitle": "Demo — About",
+      "crawlerTitle": "Demo — About",
+      "error": null,
+      "note": ""
+    }
+  ]
+}
