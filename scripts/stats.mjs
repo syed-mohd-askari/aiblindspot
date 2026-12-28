@@ -21,8 +21,11 @@ async function getJson(url, headers = {}) {
 async function npmPoint(period) {
   try {
     const j = await getJson(`https://api.npmjs.org/downloads/point/${period}/${PKG}`);
-    return typeof j.downloads === "number" ? j.downloads : null;
-  } catch {
+    if (typeof j.downloads === "number") return j.downloads;
+    console.error(`npm ${period}: ${JSON.stringify(j)}`);
+    return null;
+  } catch (e) {
+    console.error(`npm ${period}: ${e.message}`);
     return null;
   }
 }
@@ -34,7 +37,8 @@ async function ghTraffic(kind) {
       authorization: `Bearer ${TOKEN}`,
       accept: "application/vnd.github+json",
     });
-  } catch {
+  } catch (e) {
+    console.error(`traffic/${kind}: ${e.message}`);
     return null;
   }
 }
