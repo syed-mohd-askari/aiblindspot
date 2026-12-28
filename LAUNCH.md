@@ -41,7 +41,9 @@ A nice detail: on one site the `<title>` a crawler gets is a leftover template n
 
 What it is not: this is a proxy, not a replay of any vendor crawler — vendor docs don't publish a JS policy, so the claim rests on practitioner measurements (Vercel/MERJ, Glenn Gabe, Search Engine World decoy test). Googlebot renders in a separate queue, which is why the score is about AI crawlers.
 
-Links: repo (link), npm (link), README (link). `npx aiblindspot https://your-site.com` — needs Blood Browser installed (`npm i -g @context-dot-dev/blood-browser`).
+Links: https://github.com/syed-mohd-askari/aiblindspot · https://www.npmjs.com/package/aiblindspot · https://github.com/syed-mohd-askari/aiblindspot#readme · leaderboard https://github.com/syed-mohd-askari/aiblindspot/blob/main/bench/LEADERBOARD.md
+
+`npx aiblindspot https://your-site.com` — needs Blood Browser installed (`npm i -g @context-dot-dev/blood-browser`).
 
 Happy to hear: is "whole-site, one command, CI-able, with a fix" the right shape? What would you check next?
 
@@ -91,7 +93,11 @@ Built on Blood Browser — a 26 MB headless browser. Whole 12-site audit takes ~
 
 Two other Lovable sites scored 100 — the fix is achievable on the platform, it's just not the default.
 
-Inside: repo link + benchmark link. Feedback welcome.
+Repo: github.com/syed-mohd-askari/aiblindspot
+npm: npmjs.com/package/aiblindspot
+Benchmark: github.com/syed-mohd-askari/aiblindspot/blob/main/bench/LEADERBOARD.md
+
+Feedback welcome.
 
 ---
 
@@ -111,12 +117,13 @@ And a one-line pointer after the benchmark table:
 
 ---
 
-## 4. Launch checklist (do NOT run without user approval)
+## 4. Launch checklist
 
-- [ ] User reads repo diff (`aiblindspot/` — no git init yet).
-- [ ] `git init`, first commit, create GitHub repo, push. Suggested repo name: `aiblindspot`. Description: "See your website the way AI crawlers see it."
-- [ ] Check `npm pack --dry-run` — `files` is `["src","README.md","LICENSE"]`; `examples/` and `bench/` stay out of the npm tarball (they live in the repo).
-- [ ] npm publish (name `aiblindspot` needs to be available — check `npm view aiblindspot` first).
-- [ ] Repo topics: `ai-crawlers`, `gptbot`, `llms-txt`, `seo`, `javascript`, `ssr`, `cli`, `blood-browser`.
-- [ ] Post Show HN (Tue–Thu morning US time) → then share in r/webdev, r/lovable, Lovable/Base44 Discords, X thread.
+- [x] Local git repo, commit `02e4345`, author `syed-mohd-askari <syed-mohd-askari@users.noreply.github.com>` (2026-12-29).
+- [x] `npm pack --dry-run` → 10 files, 15.9 kB; `examples/` and `bench/` stay out of the npm tarball (they live in the repo).
+- [x] Public GitHub repo created + pushed: https://github.com/syed-mohd-askari/aiblindspot (`main`, 23 files).
+- [x] Repo topics: `ai-crawlers`, `gptbot`, `claudebot`, `perplexitybot`, `llms-txt`, `seo`, `javascript`, `ssr`, `blood-browser`, `cli`; homepage set to README.
+- [x] npm published: **aiblindspot@0.1.0** — https://www.npmjs.com/package/aiblindspot (2FA via web auth; verified with `npm view`).
+- [ ] README/LAUNCH link updates committed + pushed (repo/npm badges, npm link, real links in Show HN body + X thread).
+- [ ] Post Show HN (Tue–Thu morning US time) → then share in r/webdev, r/lovable, Lovable/Base44 Discords, X thread. **Needs user approval + user's HN account.**
 - [ ] After launch: submit `aiblindspot` to Blood Browser's "built with Blood Browser" list (if one exists) — check repo.

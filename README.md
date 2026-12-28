@@ -1,5 +1,7 @@
 # aiblindspot
 
+[![npm version](https://img.shields.io/npm/v/aiblindspot?color=cb3837)](https://www.npmjs.com/package/aiblindspot) [![GitHub](https://img.shields.io/github/stars/syed-mohd-askari/aiblindspot?style=flat)](https://github.com/syed-mohd-askari/aiblindspot) [![MIT License](https://img.shields.io/badge/license-MIT-blue.svg)](LICENSE)
+
 **See your website the way AI crawlers see it.**
 
 AI crawlers — GPTBot, ClaudeBot, PerplexityBot, OAI-SearchBot — read the **raw HTML** and do not run JavaScript. If your site is built with Lovable, Base44, Bolt, v0, Replit, or any client-rendered React/Vue app, the HTML is an empty shell: humans see your full page, AI crawlers see ~0 words. So AI assistants never mention you.
@@ -23,13 +25,16 @@ AI Blind Spot — https://your-site.com
 
 ## Install & run
 
-Nothing to install permanently:
+Needs Node ≥ 20 and [Blood Browser](https://github.com/context-dot-dev/blood-browser) on your PATH (the 26 MB browser that does the rendering). Nothing else to install:
 
 ```sh
+npm i -g @context-dot-dev/blood-browser   # once
 npx aiblindspot https://your-site.com
 ```
 
-It needs [Blood Browser](https://github.com/context-dot-dev/blood-browser) on your PATH (`npm i -g @context-dot-dev/blood-browser`, Node ≥ 20) — the 26 MB browser that does the rendering. If it isn't installed, `aiblindspot` tells you the one command to run.
+If Blood Browser isn't installed, `aiblindspot` tells you the one command to run.
+
+Links: [npm](https://www.npmjs.com/package/aiblindspot) · [GitHub](https://github.com/syed-mohd-askari/aiblindspot) · [benchmark leaderboard](bench/LEADERBOARD.md)
 
 ## What does it check?
 
