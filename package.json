@@ -17,7 +17,8 @@
   "scripts": {
     "test": "node --test test/score.test.mjs test/discover.test.mjs test/report.test.mjs test/fix.test.mjs",
     "lint": "node --check src/cli.mjs && node --check src/bb.mjs && node --check src/discover.mjs && node --check src/audit.mjs && node --check src/score.mjs && node --check src/report.mjs && node --check src/fix.mjs",
-    "bench": "node src/cli.mjs --urls bench/sites-12.txt --verbose --out bench/report"
+    "bench": "node src/cli.mjs --urls bench/sites-12.txt --verbose --out bench/report",
+    "stats": "node scripts/stats.mjs"
   },
   "keywords": [
     "ai-crawlers",

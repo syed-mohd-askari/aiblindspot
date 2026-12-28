@@ -1,7 +1,8 @@
 # LAUNCH.md — launch assets for `aiblindspot` (drafts only)
 
-> **Status: DRAFTS — nothing here is published.** Requires user approval before any repo push, npm publish, or post.
+> **Status (2026-12-29): GitHub repo + npm package are LIVE; HN/X posts are drafted and NOT yet posted. Show HN submission was BLOCKED by HN: "We're temporarily restricting Show HNs because of a massive influx, mostly by users who aren't yet familiar with the site or its culture."**
 > Product: `aiblindspot` v0.1.0, MIT, Node ≥20, zero runtime deps, built on Blood Browser.
+> Repo: https://github.com/syed-mohd-askari/aiblindspot · npm: https://www.npmjs.com/package/aiblindspot
 > All numbers below come from `bench/LEADERBOARD.md` / `bench/report/report.json` (12 real Lovable/Base44 sites, 2026-12-28).
 
 ---
@@ -13,6 +14,17 @@
 ```
 Show HN: See your website the way AI crawlers see it
 ```
+
+> **⚠ HN blocked "Show HN:" submissions on 2026-12-29** ("We're temporarily restricting Show HNs because of a massive influx, mostly by users who aren't yet familiar with the site or its culture" — with links to newsguidelines / newswelcome / showhn.html).
+>
+> **Plan B — normal link post (no "Show HN:" prefix):**
+> - **title:** `See your website the way AI crawlers see it`
+> - **url:** `https://github.com/syed-mohd-askari/aiblindspot`
+> - **text:** empty; put the long body below as the first comment (same comment as the Show HN one, minus "Hi HN" gatekeeping).
+>
+> HN's advice: read the guidelines, engage in comments for a while first, then an occasional Show HN is fine. Don't spam retries.
+
+> **Update 2026-12-29: normal link post is blocked too** ("still not posting") — HN appears to restrict new accounts from link submissions as well. HN is not a launch channel for this account right now. Do not retry; come back after genuine participation (commenting on other threads for a week+).
 
 **Body (first comment):**
 
@@ -114,6 +126,58 @@ And a one-line pointer after the benchmark table:
 > Full table, per-page numbers and caveats: [`bench/LEADERBOARD.md`](bench/LEADERBOARD.md).
 
 (No external images in the repo itself — the share card is generated locally.)
+
+---
+
+## 3b. Reddit post (r/lovable → r/webdev)
+
+Post to **r/lovable** first (the audience with the problem), then a reworded version to **r/webdev**. Use the "Link" post type or paste the body as a self post. Flair if the sub offers "Show and tell" / "Tool". Check subreddit self-promo rules before posting; if your account is new/low karma, expect auto-mod removal — then wait and build comment karma first.
+
+**Title:**
+```
+I tested 12 Lovable/Base44 sites: 9 scored below 25/100 with AI crawlers — humans saw 4,719 words, the raw HTML had 788
+```
+
+**Body:**
+```
+AI crawlers (GPTBot, ClaudeBot, PerplexityBot, OAI-SearchBot) fetch raw HTML and don't run JavaScript. So a client-rendered site looks full to you and like an empty shell to them — which means AI assistants never mention it.
+
+I measured 12 real apps built on Lovable/Base44 (found via DuckDuckGo, not cherry-picked — first 12 that resolved, one page each) and built a CLI to make it measurable:
+
+- site score 17/100 (F)
+- 6 of 11 judged pages were empty shells (0 crawler words)
+- 4,719 words for humans -> 788 in raw HTML -> 83% hidden
+- 5/5 Base44 apps returned 0 words
+- remycareers.base44.app shows humans 1,421 words, crawlers 0
+- d9ai.lovable.app/demo shows 619 words, crawlers 0 (and the crawler <title> is a leftover template: "The Real Leverage — AI Automation & Voice Agents")
+- two other apps still serve "Lovable App" as the page title
+- the two sites that scored 100 are both Lovable — so it's possible on the platform, just not the default
+
+What the tool does:
+- npx aiblindspot https://your-site.com
+- crawls links + sitemap, renders every page twice (JS on = human view, JS off = crawler view) with Blood Browser
+- score 0-100, grades A-F, hidden words
+- writes report.md / report.json / report.html
+- --fail-under 80 for CI
+- --fix writes a static snapshot (prerendered HTML + .md + llms.txt) you can deploy
+
+Honest caveats: it's a proxy (JS disabled), not a replay of any vendor crawler — vendor docs don't publish a JS policy; the claim rests on practitioner measurements (Vercel/MERJ, Glenn Gabe, Search Engine World decoy test). Small sample (12 sites, 1 page each).
+
+Links:
+GitHub: https://github.com/syed-mohd-askari/aiblindspot
+npm: https://www.npmjs.com/package/aiblindspot
+Full table + caveats: https://github.com/syed-mohd-askari/aiblindspot/blob/main/bench/LEADERBOARD.md
+
+Needs Blood Browser: npm i -g @context-dot-dev/blood-browser
+
+Happy to answer questions. What would you want the tool to check next?
+```
+
+**r/webdev version** — same body, change the title to:
+```
+Showoff Saturday: I built a CLI that shows what AI crawlers actually read on your site (12 Lovable/Base44 sites scored 17/100)
+```
+(Post on a Saturday in the Showoff Saturday thread, or swap "Showoff Saturday:" for "Show & Tell:" if the sub requires it; in r/webdev, "show off" posts outside the weekend thread often get removed.)
 
 ---
 
